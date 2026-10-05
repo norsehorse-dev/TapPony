@@ -1,10 +1,15 @@
 [
   {
-    "relation": ["delegate_permission/common.handle_all_urls"],
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
     "target": {
       "namespace": "android_app",
       "package_name": "com.tappony.android",
-      "sha256_cert_fingerprints": ["RELEASE_SIGNING_CERT_SHA256"]
+      "sha256_cert_fingerprints": [
+        "43:83:F2:BC:43:D8:63:BC:09:C8:16:C5:29:51:36:D7:19:76:37:AC:32:0D:CF:8F:BF:B4:77:70:3E:B3:64:44",
+        "D7:F5:A3:D1:39:5D:6E:40:D3:3E:24:72:D7:7F:5B:0E:4F:13:FC:30:CB:DB:C3:FA:A1:BA:B5:14:58:E1:B5:B7"
+      ]
     }
   }
 ]
