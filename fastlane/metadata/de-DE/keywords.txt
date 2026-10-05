@@ -1,0 +1,1 @@
+http,anfrage,rest,json,auslöser,scanner,lesegerät,uid,aufkleber,inventar,lager,checkin,smarthome,iot

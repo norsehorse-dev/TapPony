@@ -1,0 +1,25 @@
+O TapPony transforma tags NFC em botões para o seu próprio servidor. Toque em uma tag e o seu iPhone envia uma requisição HTTP criada por você, com o ID da tag, os detalhes do chip e o que estiver gravado nela. Adesivos, cartões e etiquetas que você nunca gravou também funcionam.
+
+Não há conta nem servidor do TapPony no meio do caminho. A requisição vai do seu celular direto para o endereço que você digitou, e seus perfis, histórico e segredos ficam no aparelho.
+
+O que você pode fazer:
+
+Criar a requisição: método, URL, cabeçalhos e um corpo JSON, de formulário ou de texto simples montado a partir de modelos como {uid} e {payload}. Autenticação Bearer, básica e por chave de API, e assinatura HMAC-SHA256 opcional para que o seu servidor possa verificar cada requisição.
+
+Ver a resposta: escolha um campo da resposta do seu servidor e ele aparece em destaque após cada toque, ou é lido em voz alta para rondas sem usar as mãos.
+
+Direcionar por tag: regras enviam cada tag para o perfil certo pelo ID, tipo, conteúdo ou por um nome que você deu a ela.
+
+Modo em lote para tocar em várias tags seguidas, e uma fila offline que envia as leituras em ordem assim que você volta a ficar online.
+
+Gravar suas próprias tags: links, texto ou um link de abertura do TapPony que abre o app e envia a requisição mesmo quando ele está fechado.
+
+Inicie uma leitura de qualquer lugar com um controle, widgets na Tela de Início e na Tela Bloqueada, e ações de automação que passam o ID e o conteúdo de uma tag para as suas próprias automações.
+
+O histórico fica no aparelho, com exportação em CSV.
+
+HTTP simples só vai para endereços da sua própria rede, e só quando você ativa essa opção no perfil. Os segredos ficam guardados nas Chaves e nunca aparecem no histórico nem nas exportações.
+
+Disponível em inglês, alemão, espanhol, francês, português do Brasil, russo e chinês simplificado.
+
+O TapPony é gratuito e de código aberto. Guias de configuração e exemplos de receptores estão em tappony.app.

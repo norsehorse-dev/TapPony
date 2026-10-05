@@ -1,0 +1,1 @@
+Free and open source. Tap a tag and your phone sends a request you designed to your own server, with the tag's ID and content. No account, no cloud, no tracking.

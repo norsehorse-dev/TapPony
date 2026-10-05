@@ -1,0 +1,1 @@
+Kostenlos und Open Source. Tag antippen und dein Handy sendet deine eigene Anfrage an deinen Server, mit ID und Inhalt des Tags. Kein Konto, keine Cloud, kein Tracking.

@@ -1,0 +1,22 @@
+scheme("TapPonySnapshots")
+
+# TapPony is iPhone only, so one 6.9-inch device covers the App Store requirement.
+devices([
+  "iPhone 17 Pro Max",
+])
+
+languages([
+  "en-US",
+  "de-DE",
+  "es-ES",
+  "fr-FR",
+  "pt-BR",
+  "ru",
+  "zh-Hans",
+])
+
+launch_arguments(["-seedDemo"])
+
+output_directory("./fastlane/screenshots")
+clear_previous_screenshots(true)
+override_status_bar(true)

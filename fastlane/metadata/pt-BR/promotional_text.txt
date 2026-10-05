@@ -1,0 +1,1 @@
+Gratuito e de código aberto. Toque em uma tag e o celular envia ao seu servidor a requisição que você criou, com ID e conteúdo da tag. Sem conta, sem nuvem, sem rastreio.

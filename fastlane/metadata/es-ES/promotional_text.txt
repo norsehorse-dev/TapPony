@@ -1,0 +1,1 @@
+Gratis y de código abierto. Toca una etiqueta y tu móvil envía a tu servidor la petición que diseñaste, con el ID y el contenido. Sin cuenta, sin nube, sin rastreo.

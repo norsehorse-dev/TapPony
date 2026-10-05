@@ -47,6 +47,9 @@ final class AppModel: ObservableObject {
             Task { @MainActor in AppModel.shared.queue.kick() }
         }
         pathMonitor.start(queue: DispatchQueue(label: "com.tappony.app.path"))
+        #if DEBUG
+        if DemoSeed.isActive { DemoSeed.run(self) }
+        #endif
     }
 
     var activeProfile: Profile? {

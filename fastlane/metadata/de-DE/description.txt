@@ -1,0 +1,25 @@
+TapPony macht NFC-Tags zu Knöpfen für deinen eigenen Server. Tippe ein Tag an und dein iPhone sendet eine HTTP-Anfrage, die du selbst gestaltet hast, mit der ID des Tags, den Details seines Chips und allem, was darauf geschrieben ist. Auch Aufkleber, Karten und Etiketten, die du nie beschrieben hast, funktionieren.
+
+Es gibt kein Konto und keinen TapPony-Server dazwischen. Die Anfrage geht von deinem Telefon direkt an die Adresse, die du eingegeben hast, und deine Profile, dein Verlauf und deine Geheimnisse bleiben auf dem Gerät.
+
+Das kannst du tun:
+
+Anfrage gestalten: Methode, URL, Header und ein Body als JSON, Formular oder Klartext, aufgebaut aus Vorlagen wie {uid} und {payload}. Authentifizierung per Bearer, Basic und API-Schlüssel sowie optionale Signierung mit HMAC-SHA256, damit dein Server jede Anfrage prüfen kann.
+
+Antwort sehen: Wähle ein Feld aus der Antwort deines Servers, und es wird nach jedem Antippen groß angezeigt oder für Runden ohne Hände vorgelesen.
+
+Nach Tag weiterleiten: Regeln schicken jedes Tag anhand seiner ID, seines Typs, seines Inhalts oder eines Namens, den du ihm gegeben hast, an das passende Profil.
+
+Stapelmodus, um viele Tags hintereinander anzutippen, und eine Offline-Warteschlange, die Scans der Reihe nach sendet, sobald du wieder online bist.
+
+Eigene Tags beschreiben: Links, Text oder ein TapPony-Startlink, der die App öffnet und auch dann sendet, wenn sie geschlossen ist.
+
+Starte einen Scan von überall aus, mit einem Steuerelement, Widgets für Home-Bildschirm und Sperrbildschirm sowie Automationsaktionen, die ID und Inhalt eines Tags an deine eigenen Automationen übergeben.
+
+Der Verlauf bleibt auf dem Gerät, mit CSV-Export.
+
+Unverschlüsseltes HTTP geht nur an Adressen in deinem eigenen Netzwerk, und nur, wenn du es für dieses Profil einschaltest. Geheimnisse werden im Schlüsselbund gespeichert und erscheinen nie im Verlauf oder in Exporten.
+
+Verfügbar auf Englisch, Deutsch, Spanisch, Französisch, brasilianischem Portugiesisch, Russisch und vereinfachtem Chinesisch.
+
+TapPony ist kostenlos und Open Source. Einrichtungsanleitungen und Beispiele für Empfänger findest du auf tappony.app.

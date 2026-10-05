@@ -1,0 +1,25 @@
+TapPony transforme les tags NFC en boutons pour votre propre serveur. Approchez votre iPhone d'un tag et il envoie une requête HTTP que vous avez conçue, avec l'identifiant du tag, les détails de sa puce et tout ce qui y est écrit. Les autocollants, cartes et étiquettes que vous n'avez jamais écrits fonctionnent aussi.
+
+Il n'y a aucun compte et aucun serveur TapPony entre les deux. La requête part de votre téléphone directement vers l'adresse que vous avez saisie, et vos profils, votre historique et vos secrets restent sur l'appareil.
+
+Ce que vous pouvez faire :
+
+Concevez la requête : méthode, URL, en-têtes, et un corps JSON, formulaire ou texte brut construit à partir de modèles comme {uid} et {payload}. Authentification Bearer, basique et par clé API, et signature HMAC-SHA256 facultative pour que votre serveur puisse vérifier chaque requête.
+
+Consultez la réponse : choisissez un champ de la réponse de votre serveur et il s'affiche en grand après chaque lecture, ou il est lu à voix haute pour vos tournées les mains libres.
+
+Triez par tag : des règles envoient chaque tag vers le bon profil selon son identifiant, son type, son contenu ou le nom que vous lui avez donné.
+
+Un mode rafale pour lire de nombreux tags à la suite, et une file d'attente hors ligne qui envoie les lectures dans l'ordre dès que vous êtes de nouveau en ligne.
+
+Écrivez vos propres tags : liens, texte, ou un lien de lancement TapPony qui ouvre l'app et envoie la requête même quand elle est fermée.
+
+Lancez une lecture depuis n'importe où avec une commande, des widgets pour l'écran d'accueil et l'écran verrouillé, et des actions d'automatisation qui transmettent l'identifiant et le contenu d'un tag à vos propres automatisations.
+
+L'historique reste sur l'appareil, avec export CSV.
+
+Les requêtes en HTTP simple ne partent que vers des adresses de votre propre réseau, et seulement si vous l'activez pour ce profil. Les secrets sont conservés dans le trousseau et n'apparaissent jamais dans l'historique ni dans les exports.
+
+Disponible en anglais, allemand, espagnol, français, portugais du Brésil, russe et chinois simplifié.
+
+TapPony est gratuit et open source. Guides de configuration et exemples de récepteurs sur tappony.app.

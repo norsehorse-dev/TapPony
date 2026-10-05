@@ -52,6 +52,11 @@ final class ScanController: ObservableObject {
         batchReader.onEnd = { [weak self] e in self?.batchEnded(e) }
     }
 
+    #if DEBUG
+    /// Screenshot demo only (DemoSeed): show a finished scan without reading a tag.
+    func showDemo(_ outcomes: [ScanOutcome]) { state = .done(outcomes) }
+    #endif
+
     // MARK: Routing
 
     /// Which technologies and extended reads the next read needs: the active

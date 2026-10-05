@@ -20,6 +20,7 @@ struct ProfilesView: View {
                                 Text(rulesStatus).font(.footnote).foregroundStyle(.secondary)
                             }
                         }
+                        .accessibilityIdentifier("rulesRow")
                     }
                 }
                 if profiles.profiles.isEmpty {
@@ -35,6 +36,7 @@ struct ProfilesView: View {
                                 .lineLimit(2)
                         }
                     }
+                    .accessibilityIdentifier("profileRow")
                 }
             }
             .navigationTitle("Profiles")

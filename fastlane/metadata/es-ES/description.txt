@@ -1,0 +1,25 @@
+TapPony convierte las etiquetas NFC en botones para tu propio servidor. Toca una etiqueta y tu iPhone envía una petición HTTP diseñada por ti, con el ID de la etiqueta, los datos de su chip y lo que tenga escrito. También funciona con pegatinas, tarjetas y etiquetas que nunca has escrito.
+
+No hay cuenta ni ningún servidor de TapPony de por medio. La petición va directamente de tu teléfono a la dirección que escribiste, y tus perfiles, tu historial y tus secretos se quedan en el dispositivo.
+
+Qué puedes hacer:
+
+Diseña la petición: método, URL, cabeceras y un cuerpo JSON, de formulario o de texto plano creado con plantillas como {uid} y {payload}. Autenticación Bearer, básica y por clave de API, y firma HMAC-SHA256 opcional para que tu servidor pueda comprobar cada petición.
+
+Mira la respuesta: elige un campo de la respuesta de tu servidor y aparecerá en grande tras cada toque, o se leerá en voz alta para rondas manos libres.
+
+Enruta por etiqueta: las reglas envían cada etiqueta al perfil adecuado según su ID, tipo, contenido o un nombre que le hayas dado.
+
+Modo por lotes para tocar muchas etiquetas seguidas, y una cola sin conexión que envía los escaneos en orden cuando vuelves a tener conexión.
+
+Escribe tus propias etiquetas: enlaces, texto o un enlace de inicio de TapPony que abre la app y envía la petición incluso cuando está cerrada.
+
+Inicia un escaneo desde cualquier sitio con un control, widgets en la pantalla de inicio y en la pantalla bloqueada, y acciones de automatización que pasan el ID y el contenido de una etiqueta a tus propias automatizaciones.
+
+El historial se queda en el dispositivo y se puede exportar a CSV.
+
+El HTTP sin cifrar solo va a direcciones de tu propia red, y solo si lo activas en ese perfil. Los secretos se guardan en el Llavero y nunca aparecen en el historial ni en las exportaciones.
+
+Disponible en inglés, alemán, español, francés, portugués de Brasil, ruso y chino simplificado.
+
+TapPony es gratis y de código abierto. Encontrarás guías de configuración y ejemplos de receptores en tappony.app.

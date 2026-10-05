@@ -147,6 +147,11 @@ final class AppSettings: ObservableObject {
         activeProfileId = d.string(forKey: "active_profile")
         historyDays = d.object(forKey: "history_days") as? Int ?? 30
         oncePerBatch = d.object(forKey: "once_per_batch") as? Bool ?? true
+        #if DEBUG
+        // Screenshot runs reuse one simulator install across languages, so a language
+        // picked in an earlier run must not stick; follow the run's -AppleLanguages instead.
+        if DemoSeed.isActive { d.removeObject(forKey: "language") }
+        #endif
         languageCode = d.string(forKey: "language") ?? SupportedLanguage.detect().rawValue
         // didSet doesn't run for the assignment in init.
         Bundle.setAppLanguage(languageCode)

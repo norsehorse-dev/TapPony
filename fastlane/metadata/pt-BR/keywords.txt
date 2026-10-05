@@ -1,0 +1,1 @@
+http,requisição,rest,json,gatilho,leitor,uid,adesivo,etiqueta,estoque,patrimônio,checkin,iot

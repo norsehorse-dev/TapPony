@@ -1,0 +1,1 @@
+http,requête,rest,json,déclencheur,scanner,lecteur,étiquette,inventaire,pointage,domotique,iot,badge

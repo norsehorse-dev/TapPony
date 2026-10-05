@@ -1,0 +1,1 @@
+http,request,rest,json,trigger,scanner,reader,uid,sticker,inventory,asset,checkin,smart,home,iot

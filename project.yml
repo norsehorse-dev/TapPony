@@ -98,6 +98,22 @@ targets:
         SWIFT_EMIT_LOC_STRINGS: YES
         LOCALIZATION_PREFERS_STRING_CATALOGS: YES
 
+  TapPonyUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: UITests
+    dependencies:
+      - target: TapPony
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.tappony.app.uitests
+        GENERATE_INFOPLIST_FILE: YES
+        SWIFT_VERSION: "5.9"
+        TARGETED_DEVICE_FAMILY: "1"
+        CODE_SIGN_STYLE: Automatic
+        DEVELOPMENT_TEAM: "4AVJZV35G8"
+
 schemes:
   TapPony:
     build:
@@ -113,3 +129,14 @@ schemes:
       config: Debug
     archive:
       config: Release
+  TapPonySnapshots:
+    build:
+      targets:
+        TapPony: all
+        TapPonyUITests: [test]
+    test:
+      config: Debug
+      targets:
+        - TapPonyUITests
+    run:
+      config: Debug

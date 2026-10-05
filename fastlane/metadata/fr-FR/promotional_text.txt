@@ -1,0 +1,1 @@
+Gratuit et open source. Touchez un tag et votre téléphone envoie la requête de votre choix à votre serveur, avec l'ID et le contenu du tag. Sans compte, cloud ni pistage.

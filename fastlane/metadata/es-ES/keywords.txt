@@ -1,0 +1,1 @@
+http,petición,rest,json,disparador,escáner,lector,uid,pegatina,etiqueta,inventario,domótica,iot
