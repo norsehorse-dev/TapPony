@@ -119,6 +119,7 @@ final class AppModel: ObservableObject {
 @main
 struct TapPonyApp: App {
     @StateObject private var model = AppModel.shared
+    @StateObject private var settings = AppModel.shared.settings
     @Environment(\.scenePhase) private var phase
 
     var body: some Scene {
@@ -150,6 +151,9 @@ struct TapPonyApp: App {
             .environmentObject(model.scanner)
             .tint(Palette.blue)
             .preferredColorScheme(.dark)
+            // Live language switch: Text lookups follow the locale, and .id() rebuilds the tree.
+            .environment(\.locale, Locale(identifier: settings.languageCode))
+            .id(settings.languageCode)
             .onOpenURL { model.open($0) }
             .onContinueUserActivity(NSUserActivityTypeBrowsingWeb) { model.continueActivity($0) }
         }

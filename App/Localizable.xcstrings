@@ -3387,6 +3387,47 @@
         }
       }
     },
+    "Language" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sprache"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Idioma"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Langue"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Idioma"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Язык"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "语言"
+          }
+        }
+      }
+    },
     "Launch link" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3961,6 +4002,47 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "检测到多个标签。请只靠近一个。"
+          }
+        }
+      }
+    },
+    "Most screens update right away. Restart TapPony if some text stays in the previous language." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die meisten Bildschirme aktualisieren sich sofort. Starte TapPony neu, falls Texte noch in der vorigen Sprache angezeigt werden."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La mayoría de las pantallas se actualizan al instante. Reinicia TapPony si algún texto sigue en el idioma anterior."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La plupart des écrans se mettent à jour immédiatement. Redémarrez TapPony si du texte reste dans la langue précédente."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A maioria das telas é atualizada na hora. Reinicie o TapPony se algum texto continuar no idioma anterior."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Большинство экранов обновляются сразу. Перезапустите TapPony, если часть текста осталась на прежнем языке."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "大多数界面会立即更新。如果仍有文字显示为之前的语言，请重新启动 TapPony。"
           }
         }
       }

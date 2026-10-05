@@ -13,19 +13,31 @@
       },
       "shouldTranslate" : false
     },
-    "NFCReaderUsageDescription" : {
-      "extractionState" : "manual",
+    "CFBundleName" : {
+      "comment" : "Bundle name",
+      "extractionState" : "extracted_with_value",
       "localizations" : {
         "en" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "TapPony reads the tags you scan and sends their details to the server you set up."
+            "state" : "new",
+            "value" : "TapPony"
           }
-        },
+        }
+      }
+    },
+    "NFCReaderUsageDescription" : {
+      "extractionState" : "manual",
+      "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "TapPony liest die Tags, die du scannst, und sendet ihre Details an den Server, den du eingerichtet hast."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "TapPony reads the tags you scan and sends their details to the server you set up."
           }
         },
         "es" : {
@@ -63,16 +75,16 @@
     "NSLocalNetworkUsageDescription" : {
       "extractionState" : "manual",
       "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "TapPony sends scans to servers on your local network, such as Home Assistant, when a profile points there."
-          }
-        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "TapPony sendet Scans an Server in deinem lokalen Netzwerk, etwa Home Assistant, wenn ein Profil dorthin zeigt."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "TapPony sends scans to servers on your local network, such as Home Assistant, when a profile points there."
           }
         },
         "es" : {

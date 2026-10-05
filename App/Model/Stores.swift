@@ -132,12 +132,24 @@ final class AppSettings: ObservableObject {
     @Published var oncePerBatch: Bool {
         didSet { d.set(oncePerBatch, forKey: "once_per_batch") }
     }
+    /// In-app language. Also written to AppleLanguages so the system Settings page,
+    /// the widgets and Shortcuts pick it up on their next launch.
+    @Published var languageCode: String {
+        didSet {
+            d.set(languageCode, forKey: "language")
+            d.set([languageCode], forKey: "AppleLanguages")
+            Bundle.setAppLanguage(languageCode)
+        }
+    }
 
     init() {
         deviceLabel = d.string(forKey: "device_label") ?? ""
         activeProfileId = d.string(forKey: "active_profile")
         historyDays = d.object(forKey: "history_days") as? Int ?? 30
         oncePerBatch = d.object(forKey: "once_per_batch") as? Bool ?? true
+        languageCode = d.string(forKey: "language") ?? SupportedLanguage.detect().rawValue
+        // didSet doesn't run for the assignment in init.
+        Bundle.setAppLanguage(languageCode)
     }
 
     func nextSeq(_ profileId: String) -> Int64 {

@@ -13,6 +13,18 @@ struct SettingsView: View {
         NavigationStack {
             Form {
                 Section {
+                    Picker(selection: $settings.languageCode) {
+                        ForEach(SupportedLanguage.allCases) { lang in
+                            Text(verbatim: lang.nativeName).tag(lang.rawValue)
+                        }
+                    } label: {
+                        Label("Language", systemImage: "globe")
+                    }
+                    .pickerStyle(.menu)
+                } footer: {
+                    Text("Most screens update right away. Restart TapPony if some text stays in the previous language.")
+                }
+                Section {
                     TextField("Device label", text: $settings.deviceLabel)
                 } header: {
                     Text("Device label")

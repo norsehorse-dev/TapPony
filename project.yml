@@ -27,6 +27,7 @@ targets:
       properties:
         CFBundleDisplayName: TapPony
         CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleLocalizations: [en, de, es, fr, pt-BR, ru, zh-Hans]
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         LSApplicationCategoryType: public.app-category.utilities
         ITSAppUsesNonExemptEncryption: false
@@ -79,6 +80,7 @@ targets:
       properties:
         CFBundleDisplayName: TapPony
         CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleLocalizations: [en, de, es, fr, pt-BR, ru, zh-Hans]
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         NSExtension:
           NSExtensionPointIdentifier: com.apple.widgetkit-extension
