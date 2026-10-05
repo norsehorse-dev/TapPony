@@ -159,7 +159,13 @@ enum HistoryText {
     }
 
     static func time(_ ms: Int64) -> String {
-        Date(timeIntervalSince1970: TimeInterval(ms) / 1000).formatted(date: .numeric, time: .standard)
+        // In TapPony's language, with the phone's region for date order.
+        let lang = UserDefaults.standard.string(forKey: "language") ?? Locale.current.identifier
+        let region = Locale.current.region?.identifier ?? ""
+        // pt-BR already names its region; the others take the phone's.
+        let locale = Locale(identifier: region.isEmpty || lang == "pt-BR" ? lang : "\(lang)_\(region)")
+        return Date(timeIntervalSince1970: TimeInterval(ms) / 1000)
+            .formatted(Date.FormatStyle(date: .numeric, time: .standard).locale(locale))
     }
 }
 

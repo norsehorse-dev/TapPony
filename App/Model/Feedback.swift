@@ -25,13 +25,28 @@ final class Feedback: NSObject, AVSpeechSynthesizerDelegate {
         g.notificationOccurred(ok ? .success : .error)
     }
 
+    /// The voice follows TapPony's language, which can differ from the phone's.
+    static func voiceLanguage() -> String {
+        let system = AVSpeechSynthesisVoice.currentLanguageCode()
+        switch UserDefaults.standard.string(forKey: "language") ?? "" {
+        case "de": return system.hasPrefix("de") ? system : "de-DE"
+        case "es": return system.hasPrefix("es") ? system : "es-ES"
+        case "fr": return system.hasPrefix("fr") ? system : "fr-FR"
+        case "pt-BR": return "pt-BR"
+        case "ru": return "ru-RU"
+        case "zh-Hans": return "zh-CN"
+        case "en": return system.hasPrefix("en") ? system : "en-US"
+        default: return system
+        }
+    }
+
     /// Spoken confirmation for hands-free rounds (PROFILE_SCHEMA.md section 15),
     /// with the phone's own voice. Nothing leaves the device.
     func speak(_ text: String) {
         let t = Encoding.capCodePoints(text.trimmingCharacters(in: .whitespacesAndNewlines), 200)
         guard !t.isEmpty else { return }
         let u = AVSpeechUtterance(string: t)
-        u.voice = AVSpeechSynthesisVoice(language: AVSpeechSynthesisVoice.currentLanguageCode())
+        u.voice = AVSpeechSynthesisVoice(language: Self.voiceLanguage())
         // Spoken results are for hands-free rounds: play even on silent, and duck music instead of stopping it.
         let session = AVAudioSession.sharedInstance()
         try? session.setCategory(.playback, mode: .voicePrompt, options: [.duckOthers, .interruptSpokenAudioAndMixWithOthers])
