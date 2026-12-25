@@ -1,0 +1,298 @@
+{
+ "description": "Timeout range and pending (202) responses. PROFILE_SCHEMA.md sections 1 and 17.",
+ "timeouts": [
+  {
+   "value": null,
+   "expect": 15
+  },
+  {
+   "value": 0,
+   "expect": 1
+  },
+  {
+   "value": -5,
+   "expect": 1
+  },
+  {
+   "value": 1,
+   "expect": 1
+  },
+  {
+   "value": 15,
+   "expect": 15
+  },
+  {
+   "value": 45.7,
+   "expect": 45
+  },
+  {
+   "value": 120,
+   "expect": 120
+  },
+  {
+   "value": 121,
+   "expect": 121
+  },
+  {
+   "value": 600,
+   "expect": 600
+  },
+  {
+   "value": 601,
+   "expect": 600
+  },
+  {
+   "value": "30",
+   "expect": 15
+  },
+  {
+   "value": true,
+   "expect": 15
+  }
+ ],
+ "statusUrls": [
+  {
+   "id": "absolute",
+   "base": "https://api.example.com/hooks/scan?x=1",
+   "location": "https://api.example.com/jobs/7",
+   "allowLocalHttp": false,
+   "expect": "https://api.example.com/jobs/7"
+  },
+  {
+   "id": "absolute_case_and_default_port",
+   "base": "https://api.example.com/hooks/scan?x=1",
+   "location": "HTTPS://API.example.com:443/jobs/7",
+   "allowLocalHttp": false,
+   "expect": "HTTPS://API.example.com:443/jobs/7"
+  },
+  {
+   "id": "rooted",
+   "base": "https://api.example.com/hooks/scan?x=1",
+   "location": "/jobs/7?wait=1",
+   "allowLocalHttp": false,
+   "expect": "https://api.example.com/jobs/7?wait=1"
+  },
+  {
+   "id": "relative_to_directory",
+   "base": "https://api.example.com/hooks/scan?x=1",
+   "location": "jobs/7",
+   "allowLocalHttp": false,
+   "expect": "https://api.example.com/hooks/jobs/7"
+  },
+  {
+   "id": "relative_no_path",
+   "base": "https://api.example.com",
+   "location": "jobs/7",
+   "allowLocalHttp": false,
+   "expect": "https://api.example.com/jobs/7"
+  },
+  {
+   "id": "query_only",
+   "base": "https://api.example.com/hooks/scan?x=1",
+   "location": "?job=7",
+   "allowLocalHttp": false,
+   "expect": "https://api.example.com/hooks/scan?job=7"
+  },
+  {
+   "id": "scheme_relative",
+   "base": "https://api.example.com/hooks/scan?x=1",
+   "location": "//api.example.com/jobs/7",
+   "allowLocalHttp": false,
+   "expect": "https://api.example.com/jobs/7"
+  },
+  {
+   "id": "fragment_dropped",
+   "base": "https://api.example.com/hooks/scan?x=1",
+   "location": "/jobs/7#top",
+   "allowLocalHttp": false,
+   "expect": "https://api.example.com/jobs/7"
+  },
+  {
+   "id": "trimmed",
+   "base": "https://api.example.com/hooks/scan?x=1",
+   "location": "  /jobs/7 ",
+   "allowLocalHttp": false,
+   "expect": "https://api.example.com/jobs/7"
+  },
+  {
+   "id": "missing",
+   "base": "https://api.example.com/hooks/scan?x=1",
+   "location": null,
+   "allowLocalHttp": false,
+   "expect": null
+  },
+  {
+   "id": "empty",
+   "base": "https://api.example.com/hooks/scan?x=1",
+   "location": "",
+   "allowLocalHttp": false,
+   "expect": null
+  },
+  {
+   "id": "fragment_only",
+   "base": "https://api.example.com/hooks/scan?x=1",
+   "location": "#top",
+   "allowLocalHttp": false,
+   "expect": null
+  },
+  {
+   "id": "other_host",
+   "base": "https://api.example.com/hooks/scan?x=1",
+   "location": "https://evil.example.net/jobs/7",
+   "allowLocalHttp": false,
+   "expect": null
+  },
+  {
+   "id": "other_host_scheme_relative",
+   "base": "https://api.example.com/hooks/scan?x=1",
+   "location": "//evil.example.net/jobs/7",
+   "allowLocalHttp": false,
+   "expect": null
+  },
+  {
+   "id": "subdomain",
+   "base": "https://api.example.com/hooks/scan?x=1",
+   "location": "https://x.api.example.com/jobs/7",
+   "allowLocalHttp": false,
+   "expect": null
+  },
+  {
+   "id": "other_port",
+   "base": "https://api.example.com/hooks/scan?x=1",
+   "location": "https://api.example.com:8443/jobs/7",
+   "allowLocalHttp": false,
+   "expect": null
+  },
+  {
+   "id": "downgrade",
+   "base": "https://api.example.com/hooks/scan?x=1",
+   "location": "http://api.example.com/jobs/7",
+   "allowLocalHttp": false,
+   "expect": null
+  },
+  {
+   "id": "userinfo",
+   "base": "https://api.example.com/hooks/scan?x=1",
+   "location": "https://api.example.com@evil.example.net/jobs/7",
+   "allowLocalHttp": false,
+   "expect": null
+  },
+  {
+   "id": "backslash",
+   "base": "https://api.example.com/hooks/scan?x=1",
+   "location": "/\\evil.example.net/jobs/7",
+   "allowLocalHttp": false,
+   "expect": null
+  },
+  {
+   "id": "inner_space",
+   "base": "https://api.example.com/hooks/scan?x=1",
+   "location": "/jobs/7 8",
+   "allowLocalHttp": false,
+   "expect": null
+  },
+  {
+   "id": "other_scheme",
+   "base": "https://api.example.com/hooks/scan?x=1",
+   "location": "javascript:alert(1)",
+   "allowLocalHttp": false,
+   "expect": null
+  },
+  {
+   "id": "local_plain",
+   "base": "http://192.168.1.20:8123/api/scan",
+   "location": "/api/jobs/7",
+   "allowLocalHttp": true,
+   "expect": "http://192.168.1.20:8123/api/jobs/7"
+  },
+  {
+   "id": "local_plain_not_enabled",
+   "base": "http://192.168.1.20:8123/api/scan",
+   "location": "/api/jobs/7",
+   "allowLocalHttp": false,
+   "expect": null
+  }
+ ],
+ "retryAfter": [
+  {
+   "value": null,
+   "expect": 2
+  },
+  {
+   "value": "",
+   "expect": 2
+  },
+  {
+   "value": "0",
+   "expect": 1
+  },
+  {
+   "value": "1",
+   "expect": 1
+  },
+  {
+   "value": "5",
+   "expect": 5
+  },
+  {
+   "value": " 30 ",
+   "expect": 30
+  },
+  {
+   "value": "600",
+   "expect": 600
+  },
+  {
+   "value": "-1",
+   "expect": 2
+  },
+  {
+   "value": "1.5",
+   "expect": 2
+  },
+  {
+   "value": "Wed, 21 Oct 2026 07:28:00 GMT",
+   "expect": 2
+  },
+  {
+   "value": "9999999999",
+   "expect": 2
+  }
+ ],
+ "headers": [
+  [
+   "Authorization",
+   "Bearer t"
+  ],
+  [
+   "X-Source",
+   "tappony"
+  ],
+  [
+   "content-type",
+   "application/json"
+  ],
+  [
+   "X-TapPony-Timestamp",
+   "1"
+  ],
+  [
+   "X-TapPony-Nonce",
+   "n"
+  ],
+  [
+   "X-TapPony-Signature",
+   "sha256=00"
+  ]
+ ],
+ "statusHeaders": [
+  [
+   "Authorization",
+   "Bearer t"
+  ],
+  [
+   "X-Source",
+   "tappony"
+  ]
+ ]
+}

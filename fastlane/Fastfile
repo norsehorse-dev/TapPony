@@ -68,6 +68,12 @@ platform :ios do
     capture_screenshots
   end
 
+  desc "Capture the iPhone Duo outer-display screenshots (restarts the Duo simulator, which folds it). Run after screenshots, which clears the folder"
+  lane :duo do
+    generate
+    sh("cd .. && tools/duo-screenshots.sh outer")
+  end
+
   desc "Upload the binary, metadata and screenshots to App Store Connect. Submits for review only with submit:true"
   lane :release do |options|
     asc_api_key

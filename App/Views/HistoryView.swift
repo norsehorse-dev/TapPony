@@ -5,7 +5,7 @@ import UIKit
 struct HistoryView: View {
     @EnvironmentObject private var history: HistoryStore
 
-    private enum Filter: Hashable { case all, ok, failed }
+    private enum Filter: Hashable { case all, ok, pending, failed }
 
     @State private var filter: Filter = .all
     @State private var selected: HistoryEntry?
@@ -16,7 +16,8 @@ struct HistoryView: View {
         switch filter {
         case .all: return history.entries
         case .ok: return history.entries.filter { $0.outcome == HistoryCsv.ok }
-        case .failed: return history.entries.filter { $0.outcome != HistoryCsv.ok }
+        case .pending: return history.entries.filter { $0.outcome == HistoryCsv.pending }
+        case .failed: return history.entries.filter { $0.outcome != HistoryCsv.ok && $0.outcome != HistoryCsv.pending }
         }
     }
 
@@ -26,10 +27,11 @@ struct HistoryView: View {
                 Picker("Show", selection: $filter) {
                     Text("All").tag(Filter.all)
                     Text("OK").tag(Filter.ok)
+                    Text("Pending").tag(Filter.pending)
                     Text("Failed").tag(Filter.failed)
                 }
-                .pickerStyle(.segmented)
-                .listRowBackground(Color.clear)
+                // A menu: four translated labels don't fit in segments.
+                .pickerStyle(.menu)
 
                 if shown.isEmpty {
                     Text("No scans yet. Each scan you send shows up here. Test sends don't.")
@@ -43,9 +45,10 @@ struct HistoryView: View {
             .navigationTitle("History")
             .toolbar {
                 ToolbarItemGroup(placement: .topBarTrailing) {
-                    Button("Export CSV") { exportCsv() }
+                    // A title and a symbol each: iPhone Duo's side bar shows the symbol, its overflow menu both.
+                    Button { exportCsv() } label: { Label("Export CSV", systemImage: "square.and.arrow.up") }
                         .disabled(history.entries.isEmpty)
-                    Button("Clear", role: .destructive) { confirmClear = true }
+                    Button(role: .destructive) { confirmClear = true } label: { Label("Clear", systemImage: "trash") }
                         .disabled(history.entries.isEmpty)
                 }
             }
@@ -132,7 +135,11 @@ struct HistoryDetail: View {
             }
             .navigationTitle(entry.profileName)
             .navigationBarTitleDisplayMode(.inline)
-            .toolbar { Button("Close") { dismiss() } }
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button { dismiss() } label: { Label("Close", systemImage: "xmark") }
+                }
+            }
         }
     }
 
@@ -147,6 +154,8 @@ enum HistoryText {
         case HistoryCsv.ok, HistoryCsv.httpError:
             let head = "HTTP \(e.status.map { String($0) } ?? "")".trimmingCharacters(in: .whitespaces)
             return head + (e.latencyMs.map { " · " + String(localized: "\($0) ms") } ?? "")
+        case HistoryCsv.pending:
+            return String(localized: "Accepted, pending")
         case HistoryCsv.networkError:
             return String(localized: "Network error")
         default:
@@ -155,7 +164,11 @@ enum HistoryText {
     }
 
     static func color(_ e: HistoryEntry) -> Color {
-        e.outcome == HistoryCsv.ok ? Palette.ok : Palette.fail
+        switch e.outcome {
+        case HistoryCsv.ok: return Palette.ok
+        case HistoryCsv.pending: return Palette.warn
+        default: return Palette.fail
+        }
     }
 
     static func time(_ ms: Int64) -> String {

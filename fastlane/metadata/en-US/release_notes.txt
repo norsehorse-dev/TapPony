@@ -1,0 +1,1 @@
+Set your own timeout for each profile, from 1 second to 10 minutes. When a server answers 202 (pending), TapPony now shows the scan as pending instead of done. If the reply says where to check, TapPony waits for the final answer and shows that. You can stop waiting at any time, and History has a Pending filter. TapPony also fills both iPhone Duo displays.

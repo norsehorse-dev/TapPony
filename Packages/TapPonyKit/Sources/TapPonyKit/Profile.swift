@@ -51,15 +51,23 @@ public struct BodySpec: Equatable {
 }
 
 public struct RequestSpec: Equatable {
+    public static let defaultTimeoutSeconds = 15
+    public static let timeoutRange = 1...600
+
+    /// Into the allowed range, like Kotlin's coerceIn.
+    public static func clampTimeout(_ seconds: Int) -> Int {
+        min(max(seconds, timeoutRange.lowerBound), timeoutRange.upperBound)
+    }
+
     public var method: String = "POST"
     public var url: String = ""
     public var headers: [Header] = []
     public var body: BodySpec = BodySpec()
-    public var timeoutSeconds: Int = 15
+    public var timeoutSeconds: Int = RequestSpec.defaultTimeoutSeconds
     public var followRedirects: Bool = false
     public var allowLocalHttp: Bool = false
     public init(method: String = "POST", url: String = "", headers: [Header] = [], body: BodySpec = BodySpec(),
-                timeoutSeconds: Int = 15, followRedirects: Bool = false, allowLocalHttp: Bool = false) {
+                timeoutSeconds: Int = RequestSpec.defaultTimeoutSeconds, followRedirects: Bool = false, allowLocalHttp: Bool = false) {
         self.method = method; self.url = url; self.headers = headers; self.body = body
         self.timeoutSeconds = timeoutSeconds; self.followRedirects = followRedirects; self.allowLocalHttp = allowLocalHttp
     }
@@ -95,11 +103,13 @@ public struct AfterSpec: Equatable {
     public var queueOffline: Bool = false
     public var successText: String? = nil
     public var failureText: String? = nil
+    public var pendingText: String? = nil
     public var speak: Bool = false
     public init(messageField: String? = nil, keepBodies: Bool = false, sound: Bool = true, haptic: Bool = true, queueOffline: Bool = false,
-                successText: String? = nil, failureText: String? = nil, speak: Bool = false) {
+                successText: String? = nil, failureText: String? = nil, pendingText: String? = nil, speak: Bool = false) {
         self.messageField = messageField; self.keepBodies = keepBodies; self.sound = sound; self.haptic = haptic
-        self.queueOffline = queueOffline; self.successText = successText; self.failureText = failureText; self.speak = speak
+        self.queueOffline = queueOffline; self.successText = successText; self.failureText = failureText
+        self.pendingText = pendingText; self.speak = speak
     }
 }
 
@@ -151,7 +161,7 @@ public enum ProfileCodec {
                 contentType: b["contentType"]?.string,
                 fields: (b["fields"]?.array ?? []).map { FormField($0["name"]?.string ?? "", $0["value"]?.string ?? "") }
             ),
-            timeoutSeconds: min(max(numberToInt(r["timeoutSeconds"]) ?? 15, 1), 120),
+            timeoutSeconds: RequestSpec.clampTimeout(numberToInt(r["timeoutSeconds"]) ?? RequestSpec.defaultTimeoutSeconds),
             followRedirects: r["followRedirects"]?.bool ?? false,
             allowLocalHttp: r["allowLocalHttp"]?.bool ?? false
         )
@@ -187,6 +197,7 @@ public enum ProfileCodec {
                 queueOffline: af?["queueOffline"]?.bool ?? false,
                 successText: af?["successText"]?.string,
                 failureText: af?["failureText"]?.string,
+                pendingText: af?["pendingText"]?.string,
                 speak: af?["speak"]?.bool ?? false
             )
         )
@@ -243,6 +254,7 @@ public enum ProfileCodec {
                 JSONMember("queueOffline", .bool(p.after.queueOffline)),
                 JSONMember("successText", str(p.after.successText)),
                 JSONMember("failureText", str(p.after.failureText)),
+                JSONMember("pendingText", str(p.after.pendingText)),
                 JSONMember("speak", .bool(p.after.speak)),
             ])),
         ])

@@ -31,7 +31,7 @@ struct ScanResultEntity: AppEntity {
 
     var id: String
 
-    /// True only when the server answered with a 2xx. A queued scan has Queued set instead.
+    /// True only when the server answered with a 2xx. A 202 also has Pending set, and a queued scan has Queued set instead.
     @Property(title: "Sent")
     var ok: Bool
     @Property(title: "HTTP status")
@@ -46,6 +46,9 @@ struct ScanResultEntity: AppEntity {
     var profile: String
     @Property(title: "Queued")
     var queued: Bool
+    /// The server has the scan but gave no final answer in time.
+    @Property(title: "Pending")
+    var pending: Bool
 
     /// The one-line result the Scan tab would show.
     var summary: String
@@ -64,6 +67,7 @@ struct ScanResultEntity: AppEntity {
         uid = o.uid
         profile = o.profileName
         queued = o.queued
+        pending = o.pending
     }
 }
 
@@ -80,6 +84,9 @@ struct ScanAndSendIntent: AppIntent {
     static var title: LocalizedStringResource = "Scan and Send"
     static var description = IntentDescription("Scans one NFC tag and sends it with a TapPony profile. Returns whether it was sent, the HTTP status and the server's message.")
     static var openAppWhenRun = true
+
+    /// Shortcuts gives up on an action after about 30 seconds, whatever the profile's timeout says.
+    static let maxSeconds = 25
 
     @Parameter(title: "Profile")
     var profile: ProfileEntity?
@@ -124,7 +131,7 @@ struct ScanAndSendIntent: AppIntent {
         case .failure(let f):
             throw IntentFailure.message(ScanController.failureText(f))
         case .success(let routed):
-            let outcomes = await model.scanner.send(routed, reading: reading, scanTimeMs: scanTime)
+            let outcomes = await model.scanner.send(routed, reading: reading, scanTimeMs: scanTime, maxSeconds: Self.maxSeconds)
             return .result(value: outcomes.map { ScanResultEntity($0) })
         }
     }

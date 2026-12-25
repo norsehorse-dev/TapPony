@@ -25,7 +25,7 @@ Scan an NFC tag and the phone sends an HTTP request you designed to a server you
 
 ## Build
 
-Requires Xcode 26 and [XcodeGen](https://github.com/yonaskolb/XcodeGen). The `.xcodeproj` is generated and not committed.
+Requires Xcode 27.1 or later (the iOS 27.1 SDK is what lets TapPony fill both iPhone Duo displays) and [XcodeGen](https://github.com/yonaskolb/XcodeGen). The `.xcodeproj` is generated and not committed.
 
 ```
 cd Packages/TapPonyKit && swift test

@@ -479,14 +479,17 @@ crows = [
      "outcome": ref.outcome_of(None, None), "status": None, "latencyMs": 15000, "error": "SocketTimeoutException: timeout\nline2"},
     {"timeMs": 1790375409000, "profile": "-5 degrees", "uid": "0114B3A2C1D0E0F0", "chip": "", "tagType": "felica",
      "outcome": "ok", "status": 204, "latencyMs": 40, "error": ""},
+    {"timeMs": 1790375410000, "profile": "Approvals", "uid": "04A27F1B5E8000", "chip": "NTAG215", "tagType": "mifare_ultralight",
+     "outcome": ref.outcome_of(None, 202), "status": 202, "latencyMs": 15020, "error": ""},
 ]
 doc = ref.csv_document(crows)
 assert doc.startswith("time,profile,uid,chip,tag_type,outcome,status,latency_ms,error\r\n")
 assert "\"Log, \"\"quoted\"\" name\"" in doc and "\"'=HYPERLINK(\"\"x\"\")\"" in doc and "\" padded \"" in doc and ",'-5 degrees," in doc
+assert ref.outcome_of(None, 202) == "pending" and ref.outcome_of("x", 202) == "not_sent"
 assert [ref.outcome_of(None, 200), ref.outcome_of(None, 404), ref.outcome_of(None, None), ref.outcome_of("x", 200)] == ["ok", "http_error", "network_error", "not_sent"]
 json.dump({"description": "History CSV export. PROFILE_SCHEMA.md section 12. RFC 4180 with CRLF, spreadsheet-formula neutralization.",
            "rows": crows, "csv": doc,
-           "outcomes": [{"buildError": None, "status": 200, "outcome": "ok"}, {"buildError": None, "status": 404, "outcome": "http_error"},
+           "outcomes": [{"buildError": None, "status": 200, "outcome": "ok"}, {"buildError": None, "status": 202, "outcome": "pending"}, {"buildError": None, "status": 404, "outcome": "http_error"},
                         {"buildError": None, "status": None, "outcome": "network_error"}, {"buildError": "x", "status": 200, "outcome": "not_sent"}]},
           open(os.path.join(OUT, "history_csv_vectors.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 print("messages", len(mcases), "csv rows", len(crows))
@@ -620,3 +623,55 @@ rtext("x" * 250, 200, None, "x" * 200)
 json.dump({"description": "Custom success and failure text. PROFILE_SCHEMA.md section 15.", "cases": tcases2},
           open(os.path.join(OUT, "result_text_vectors.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 print("rules", len(rcases2), "result text", len(tcases2))
+
+# ---- timeout and pending responses ------------------------------------------------
+tocases = [(None, 15), (0, 1), (-5, 1), (1, 1), (15, 15), (45.7, 45), (120, 120), (121, 121), (600, 600), (601, 600), (3000000000, None), ("30", 15), (True, 15)]
+tocases = [(v, e) for v, e in tocases if e is not None]
+for v, e in tocases: assert ref.timeout_of(v) == e, (v, ref.timeout_of(v))
+
+B = "https://api.example.com/hooks/scan?x=1"
+L = "http://192.168.1.20:8123/api/scan"
+ucases = []
+def status_url(cid, base, location, allow, expect):
+    got = ref.status_url(base, location, allow)
+    assert got == expect, (cid, got)
+    ucases.append({"id": cid, "base": base, "location": location, "allowLocalHttp": allow, "expect": expect})
+status_url("absolute", B, "https://api.example.com/jobs/7", False, "https://api.example.com/jobs/7")
+status_url("absolute_case_and_default_port", B, "HTTPS://API.example.com:443/jobs/7", False, "HTTPS://API.example.com:443/jobs/7")
+status_url("rooted", B, "/jobs/7?wait=1", False, "https://api.example.com/jobs/7?wait=1")
+status_url("relative_to_directory", B, "jobs/7", False, "https://api.example.com/hooks/jobs/7")
+status_url("relative_no_path", "https://api.example.com", "jobs/7", False, "https://api.example.com/jobs/7")
+status_url("query_only", B, "?job=7", False, "https://api.example.com/hooks/scan?job=7")
+status_url("scheme_relative", B, "//api.example.com/jobs/7", False, "https://api.example.com/jobs/7")
+status_url("fragment_dropped", B, "/jobs/7#top", False, "https://api.example.com/jobs/7")
+status_url("trimmed", B, "  /jobs/7 ", False, "https://api.example.com/jobs/7")
+status_url("missing", B, None, False, None)
+status_url("empty", B, "", False, None)
+status_url("fragment_only", B, "#top", False, None)
+status_url("other_host", B, "https://evil.example.net/jobs/7", False, None)
+status_url("other_host_scheme_relative", B, "//evil.example.net/jobs/7", False, None)
+status_url("subdomain", B, "https://x.api.example.com/jobs/7", False, None)
+status_url("other_port", B, "https://api.example.com:8443/jobs/7", False, None)
+status_url("downgrade", B, "http://api.example.com/jobs/7", False, None)
+status_url("userinfo", B, "https://api.example.com@evil.example.net/jobs/7", False, None)
+status_url("backslash", B, "/\\evil.example.net/jobs/7", False, None)
+status_url("inner_space", B, "/jobs/7 8", False, None)
+status_url("other_scheme", B, "javascript:alert(1)", False, None)
+status_url("local_plain", L, "/api/jobs/7", True, "http://192.168.1.20:8123/api/jobs/7")
+status_url("local_plain_not_enabled", L, "/api/jobs/7", False, None)
+
+dcases = [(None, 2), ("", 2), ("0", 1), ("1", 1), ("5", 5), (" 30 ", 30), ("600", 600), ("-1", 2), ("1.5", 2),
+          ("Wed, 21 Oct 2026 07:28:00 GMT", 2), ("9999999999", 2)]
+for v, e in dcases: assert ref.retry_delay(v) == e, (v, ref.retry_delay(v))
+
+HIN = [["Authorization", "Bearer t"], ["X-Source", "tappony"], ["content-type", "application/json"],
+       ["X-TapPony-Timestamp", "1"], ["X-TapPony-Nonce", "n"], ["X-TapPony-Signature", "sha256=00"]]
+HOUT = [["Authorization", "Bearer t"], ["X-Source", "tappony"]]
+assert ref.status_headers(HIN) == HOUT
+json.dump({"description": "Timeout range and pending (202) responses. PROFILE_SCHEMA.md sections 1 and 17.",
+           "timeouts": [{"value": v, "expect": e} for v, e in tocases],
+           "statusUrls": ucases,
+           "retryAfter": [{"value": v, "expect": e} for v, e in dcases],
+           "headers": HIN, "statusHeaders": HOUT},
+          open(os.path.join(OUT, "pending_vectors.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+print("timeouts", len(tocases), "status urls", len(ucases))

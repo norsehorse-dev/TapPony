@@ -112,7 +112,7 @@ final class ScanController: ObservableObject {
     }
 
     /// Sends to every target at once, records each, then plays the feedback.
-    func send(_ routed: Routed, reading: TagReading, scanTimeMs: Int64) async -> [ScanOutcome] {
+    func send(_ routed: Routed, reading: TagReading, scanTimeMs: Int64, maxSeconds: Int? = nil) async -> [ScanOutcome] {
         let targets = routed.targets
         let tagLabel = routed.tagLabel
         let engine = model.engine
@@ -121,7 +121,8 @@ final class ScanController: ObservableObject {
         let results = await withTaskGroup(of: (Int, ScanOutcome).self, returning: [(Profile, ScanOutcome)].self) { group in
             for (i, p) in targets.enumerated() {
                 group.addTask { @MainActor in
-                    let o = await engine.run(p, reading: reading, scanTimeMs: scanTimeMs, history: history, queue: queue, tagLabel: tagLabel)
+                    let o = await engine.run(p, reading: reading, scanTimeMs: scanTimeMs, history: history, queue: queue, tagLabel: tagLabel,
+                                             maxSeconds: maxSeconds)
                     return (i, o)
                 }
             }
@@ -258,6 +259,7 @@ final class ScanController: ObservableObject {
         if let t = o.resultText ?? o.message { return t }
         if o.queued { return String(localized: "Queued") }
         if o.buildError != nil { return String(localized: "Not sent") }
+        if o.pending { return String(localized: "Pending") }
         if let s = o.result?.status { return "HTTP \(s)" }
         return String(localized: "Network error")
     }

@@ -11,6 +11,23 @@ enum DemoSeed {
     static let argument = "-seedDemo"
     static var isActive: Bool { ProcessInfo.processInfo.arguments.contains(argument) }
 
+    /// `-demoScreen scan|profile|rules|tags|history` opens that screen straight away. The iPhone Duo
+    /// captures (tools/duo-screenshots.sh) use it, since simctl can't tap through the app.
+    private static var screen: String? {
+        let args = ProcessInfo.processInfo.arguments
+        guard isActive, let i = args.firstIndex(of: "-demoScreen"), i + 1 < args.count else { return nil }
+        return args[i + 1]
+    }
+
+    /// Where the Profiles tab starts.
+    static var initialPath: [String] {
+        switch screen {
+        case "profile": return ["DEMO-WAREHOUSE"]
+        case "rules": return [ProfilesView.rulesRoute]
+        default: return []
+        }
+    }
+
     private struct Texts {
         let warehouse, door, rounds, dock, shelf, frontDoor, checkpoint, dockRule, result, message: String
     }
@@ -103,6 +120,13 @@ enum DemoSeed {
             uid: "04A27F1B5E8000", chip: "", tagType: "", randomUid: false, request: nil,
             result: SendResult(status: 200, latencyMs: 84, responseBody: body),
             buildError: nil, message: t.message, resultText: t.result)])
+
+        switch screen {
+        case "profile", "rules": model.tab = .profiles
+        case "tags": model.tab = .tags
+        case "history": model.tab = .history
+        default: break
+        }
     }
 }
 #endif

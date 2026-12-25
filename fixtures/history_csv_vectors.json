@@ -55,14 +55,30 @@
    "status": 204,
    "latencyMs": 40,
    "error": ""
+  },
+  {
+   "timeMs": 1790375410000,
+   "profile": "Approvals",
+   "uid": "04A27F1B5E8000",
+   "chip": "NTAG215",
+   "tagType": "mifare_ultralight",
+   "outcome": "pending",
+   "status": 202,
+   "latencyMs": 15020,
+   "error": ""
   }
  ],
- "csv": "time,profile,uid,chip,tag_type,outcome,status,latency_ms,error\r\n2026-09-25T22:30:05.123Z,Front door,04A27F1B5E8000,NTAG215,mifare_ultralight,ok,200,88,\r\n2026-09-25T22:30:06.000Z,\"Log, \"\"quoted\"\" name\",E004015012345678,,iso15693,http_error,503,1204,\r\n2026-09-25T22:30:07.999Z,\"'=HYPERLINK(\"\"x\"\")\",,,unknown,not_sent,,,hostPolicy:plainHttpPublic\r\n2026-09-25T22:30:08.000Z,\" padded \",08A1B2C3,DESFire EV3,mifare_desfire,network_error,,15000,\"SocketTimeoutException: timeout\nline2\"\r\n2026-09-25T22:30:09.000Z,'-5 degrees,0114B3A2C1D0E0F0,,felica,ok,204,40,\r\n",
+ "csv": "time,profile,uid,chip,tag_type,outcome,status,latency_ms,error\r\n2026-09-25T22:30:05.123Z,Front door,04A27F1B5E8000,NTAG215,mifare_ultralight,ok,200,88,\r\n2026-09-25T22:30:06.000Z,\"Log, \"\"quoted\"\" name\",E004015012345678,,iso15693,http_error,503,1204,\r\n2026-09-25T22:30:07.999Z,\"'=HYPERLINK(\"\"x\"\")\",,,unknown,not_sent,,,hostPolicy:plainHttpPublic\r\n2026-09-25T22:30:08.000Z,\" padded \",08A1B2C3,DESFire EV3,mifare_desfire,network_error,,15000,\"SocketTimeoutException: timeout\nline2\"\r\n2026-09-25T22:30:09.000Z,'-5 degrees,0114B3A2C1D0E0F0,,felica,ok,204,40,\r\n2026-09-25T22:30:10.000Z,Approvals,04A27F1B5E8000,NTAG215,mifare_ultralight,pending,202,15020,\r\n",
  "outcomes": [
   {
    "buildError": null,
    "status": 200,
    "outcome": "ok"
+  },
+  {
+   "buildError": null,
+   "status": 202,
+   "outcome": "pending"
   },
   {
    "buildError": null,

@@ -140,3 +140,29 @@ cd ~/Apps/TapPonyAndroid && ./gradlew :core:test :app:assembleDebug
 - **Language sweep, Oct 5:** all Settings strings checked in six languages on both platforms. Speech now uses TapPony's language rather than the phone's. On Android 8 to 12, text built outside an activity (spoken results, launcher shortcut labels, the Quick Settings tile subtitle, a new blank profile's name) goes through LanguageManager.localized so it follows the in-app choice, and shortcuts resync when the language changes. iOS History timestamps use the app language with the phone's region.
 - **App Store submission setup, Oct 5:** fastlane per the iOS screenshots playbook. TapPonySnapshots scheme and UITests/SnapshotTests capture five screens (Scan, Profile, Rules, Tags, History) on iPhone 17 Pro Max in all seven languages from Debug-only DemoSeed data (-seedDemo, also resets the in-app language so each run follows -AppleLanguages). Metadata for seven locales in fastlane/metadata, all URLs on tappony.app, no third-party trademarks. Review notes (gitignored, contact files copied from VaultPony) explain the app, a no-tag no-server test path through tappony.app/echo/, and the Pony brand. Lanes: screenshots, release (submit:true to submit), metadata, nuke_screenshots, fix_screenshots, whats_new, urls.
 - **fastlane Ruby, Oct 5:** fastlane 2.x doesn't resolve on Homebrew's Ruby 4, so run fastlane under ruby@3.4: `export PATH="/opt/homebrew/opt/ruby@3.4/bin:$PATH"` in the shell first. The Gemfile pins fastlane >= 2.228 so bundler can't fall back to 1.x.
+
+## +0.1.0: custom timeout and pending responses (Dec 23, 2026, both platforms)
+
+Android 1.3.0 (versionCode 130) and iOS 1.1.0. Both requests came from a tester. Decisions are in `PLANNING_UPDATE_0_1_0.md`, the behavior in `PROFILE_SCHEMA.md` section 17.
+
+- **Timeout:** a Timeout (seconds) field in the editor's Request section, 1 to 600, default 15. It is the total for one send on both platforms. iOS now sets `timeoutIntervalForResource` too, and Android gives each redirect hop only what is left.
+- **202:** shown, spoken and logged as pending, with a Pending filter in History, a `pending` outcome in the CSV and an optional `after.pendingText`. This changes what existing users with a 202 server see: it used to be a green success with `successText`.
+- **Waiting for the answer:** when the 202 has a `Location` on the same scheme, host and port, `ScanEngine` asks it with GET until the status is something other than 202 or the timeout runs out. `Pending` in both cores holds the URL, delay and header rules. The scan is never sent twice.
+- **Stop waiting** on the Scan tab after 3 seconds. A scan stopped before any response is logged as a network error and never goes into the offline queue.
+- **iOS Shortcuts:** Scan and Send caps at 25 seconds and returns a new Pending property.
+- **Strings:** 11 new keys on Android and 12 on iOS, in all seven languages. Machine drafts, so they need the same native read as the rest.
+- **Checked:** both builds, their tests and the device checks passed on Dec 23. Before that, Kotlin core 16 of 16. The Android `ScanEngine` and `Sender` were run against a local test server through a stand-in for OkHttp (final answer, refusal, no or foreign `Location`, dropped check, timeout, stop).
+- **Device checks:**
+  - Timeout 60 against a server that sleeps 45 s succeeds with the phone left alone, past its normal screen timeout. Sleeping 75 s fails at about 60 s.
+  - A 202 with no `Location` shows pending at once.
+  - A 202 with `Location` ends with the final answer, and the server logs one POST.
+  - Stop waiting, before and after the 202.
+  - iOS: the same server through Scan and Send in Shortcuts returns within 25 seconds.
+
+## iPhone Duo support (Dec 25, 2026, iOS 1.1.0)
+
+- **Layout:** built with the iOS 27.1 SDK, the app fills both displays, and the system moves the tab bar and toolbar to the side. The app stays portrait only. The inner display ignores that and always resizes. The normal layout runs full width there, as in RelayPony.
+- **Bars:** toolbar buttons that were text or a bare image (Export CSV, Clear, New profile, Close) now carry a title and a symbol. The system leaves a text-only item out of the side bar. Save and Cancel stay text.
+- **Pickers:** the tag record type and the body type are menus instead of segments, because the translated names were too long.
+- **Screenshots:** `tools/duo-screenshots.sh outer` and `inner`, taken from RelayPony's script, with `-demoScreen` in DemoSeed. They are plain captures like the existing iPhone set.
+- **Not covered:** nothing moves out of the way of the fold when the phone is half open, and NFC on a real Duo is untested. A developer reported on Apple's forums that ISO 7816 reads on iPhone Duo fail with error 102 while on Wi-Fi (thread 856466). In TapPony that could affect Type 4 tags such as DESFire, not NTAG stickers.

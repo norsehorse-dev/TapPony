@@ -152,6 +152,7 @@ struct TapPonyApp: App {
             .environmentObject(model.rules)
             .environmentObject(model.tags)
             .environmentObject(model.scanner)
+            .environmentObject(model.engine)
             .tint(Palette.blue)
             .preferredColorScheme(.dark)
             // Live language switch: Text lookups follow the locale, and .id() rebuilds the tree.

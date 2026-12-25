@@ -378,6 +378,47 @@
         }
       }
     },
+    "Accepted, pending" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Angenommen, noch offen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aceptado, pendiente"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Accepté, en attente"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aceito, pendente"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Принято, ожидается ответ"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已接受，等待结果"
+          }
+        }
+      }
+    },
     "Add an http in node (POST) and put its path in the URL." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1981,6 +2022,47 @@
         }
       }
     },
+    "Enter a number from 1 to 600." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gib eine Zahl von 1 bis 600 ein."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Introduce un número del 1 al 600."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saisissez un nombre de 1 à 600."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Digite um número de 1 a 600."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Введите число от 1 до 600."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "请输入 1 到 600 之间的数字。"
+          }
+        }
+      }
+    },
     "Every feature in TapPony is on, with nothing to buy, no account and no ads." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3088,6 +3170,47 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Home Assistant Webhook"
+          }
+        }
+      }
+    },
+    "How long to wait for the server in total, up to 600 seconds. If it answers 202 (pending), checking for the final answer counts too." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wie lange insgesamt auf den Server gewartet wird, höchstens 600 Sekunden. Antwortet er mit 202 (noch offen), zählt auch das Abfragen der endgültigen Antwort dazu."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cuánto esperar al servidor en total, hasta 600 segundos. Si responde 202 (pendiente), también cuenta el tiempo de consultar la respuesta definitiva."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Durée totale d’attente du serveur, jusqu’à 600 secondes. S’il répond 202 (en attente), la vérification de la réponse définitive est comprise."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quanto tempo aguardar o servidor no total, até 600 segundos. Se ele responder 202 (pendente), a consulta da resposta final também conta."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сколько всего ждать сервер, не более 600 секунд. Если он отвечает 202 (ожидается ответ), сюда входит и проверка окончательного ответа."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "等待服务器的总时长，最长 600 秒。如果服务器返回 202（等待结果），查询最终答复的时间也计算在内。"
           }
         }
       }
@@ -5814,6 +5937,47 @@
         }
       }
     },
+    "Pending" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Noch offen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pendiente"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En attente"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pendente"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ожидается ответ"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "等待结果"
+          }
+        }
+      }
+    },
     "Pick at least one profile to send to." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -7454,6 +7618,47 @@
         }
       }
     },
+    "Scan and Send in Shortcuts waits at most 25 seconds." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "„Scannen und senden“ in der Kurzbefehle-App wartet höchstens 25 Sekunden."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“Escanear y enviar” en Atajos espera como máximo 25 segundos."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "« Scanner et envoyer » dans Raccourcis attend au maximum 25 secondes."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“Escanear e enviar” no app Atalhos aguarda no máximo 25 segundos."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "«Сканировать и отправить» в приложении «Команды» ждёт не более 25 секунд."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "快捷指令中的“扫描并发送”最多等待 25 秒。"
+          }
+        }
+      }
+    },
     "Scan and send with ${profile}" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -8438,6 +8643,47 @@
         }
       }
     },
+    "Shown when the server answers 202 and gives no final answer in time." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wird angezeigt, wenn der Server mit 202 antwortet und nicht rechtzeitig eine endgültige Antwort gibt."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se muestra cuando el servidor responde 202 y no da una respuesta definitiva a tiempo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Affiché quand le serveur répond 202 sans donner de réponse définitive à temps."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aparece quando o servidor responde 202 e não dá uma resposta final a tempo."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Показывается, если сервер ответил 202 и не дал окончательного ответа вовремя."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "当服务器返回 202 且未及时给出最终答复时显示。"
+          }
+        }
+      }
+    },
     "Sign requests with HMAC-SHA256" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -8684,6 +8930,47 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "停止批量"
+          }
+        }
+      }
+    },
+    "Stop waiting" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nicht mehr warten"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dejar de esperar"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arrêter d’attendre"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Parar de aguardar"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не ждать"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "停止等待"
           }
         }
       }
@@ -9553,6 +9840,47 @@
         }
       }
     },
+    "Text while pending (optional)" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Text, solange noch offen (optional)"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Texto mientras está pendiente (opcional)"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Texte en attente (facultatif)"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Texto enquanto estiver pendente (opcional)"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Текст при ожидании ответа (необязательно)"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "等待结果时的文本（可选）"
+          }
+        }
+      }
+    },
     "That host looks like a number written in an unusual form. Write IP addresses as four plain numbers, like 192.168.1.10." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -10000,6 +10328,47 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "URL 的协议和主机必须直接写出，不能由变量拼成。"
+          }
+        }
+      }
+    },
+    "The server has the scan but hasn't given a final answer yet." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Server hat den Scan, aber noch keine endgültige Antwort gegeben."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El servidor tiene el escaneo, pero aún no ha dado una respuesta definitiva."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le serveur a reçu le scan, mais n’a pas encore donné de réponse définitive."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O servidor recebeu a leitura, mas ainda não deu uma resposta final."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сервер получил сканирование, но ещё не дал окончательного ответа."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "服务器已收到此次扫描，但尚未给出最终答复。"
           }
         }
       }
@@ -10783,6 +11152,47 @@
         }
       }
     },
+    "Timeout (seconds)" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zeitlimit (Sekunden)"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tiempo de espera (segundos)"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Délai d’attente (secondes)"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tempo limite (segundos)"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Время ожидания (секунды)"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "超时时间（秒）"
+          }
+        }
+      }
+    },
     "Tokens and keys for {secret:NAME} and the auth helpers. Kept in the Keychain on this device only, never synced or backed up." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -11521,6 +11931,47 @@
         }
       }
     },
+    "Waiting for the server's answer…" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Warten auf die Antwort des Servers…"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esperando la respuesta del servidor…"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En attente de la réponse du serveur…"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aguardando a resposta do servidor…"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ожидание ответа сервера…"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在等待服务器答复…"
+          }
+        }
+      }
+    },
     "When" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -12009,6 +12460,47 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "已写入，但锁定失败。此标签仍可写入。"
+          }
+        }
+      }
+    },
+    "You stopped waiting before the server answered. It may still have received the scan." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Du hast das Warten beendet, bevor der Server geantwortet hat. Der Scan kann trotzdem angekommen sein."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dejaste de esperar antes de que el servidor respondiera. Es posible que haya recibido el escaneo de todos modos."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vous avez arrêté d’attendre avant la réponse du serveur. Il a peut-être quand même reçu le scan."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Você parou de aguardar antes de o servidor responder. Mesmo assim, ele pode ter recebido a leitura."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вы прекратили ожидание до ответа сервера. Возможно, он всё же получил сканирование."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你在服务器答复前停止了等待。服务器可能仍已收到此次扫描。"
           }
         }
       }

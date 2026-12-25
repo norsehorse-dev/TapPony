@@ -9,6 +9,8 @@ struct ProfileEditorView: View {
     @Environment(\.dismiss) private var dismiss
 
     @State private var p: Profile?
+    /// What was typed; the profile itself always holds a value in range.
+    @State private var timeoutText = ""
     @State private var testing = false
     @State private var testOutcome: ScanOutcome?
     @State private var confirmDelete = false
@@ -23,7 +25,10 @@ struct ProfileEditorView: View {
             }
         }
         .onAppear {
-            if p == nil { p = profiles.profile(profileId) }
+            if p == nil {
+                p = profiles.profile(profileId)
+                timeoutText = p.map { String($0.request.timeoutSeconds) } ?? ""
+            }
             secretNames = Set(SecretStore.names())
         }
     }
@@ -50,6 +55,25 @@ struct ProfileEditorView: View {
                         .font(.footnote).foregroundStyle(Palette.warn)
                 }
                 Toggle("Follow redirects (same host only)", isOn: p.request.followRedirects)
+                VStack(alignment: .leading, spacing: 2) {
+                    HStack {
+                        Text("Timeout (seconds)")
+                        TextField(text: timeout(p), prompt: Text(verbatim: String(RequestSpec.defaultTimeoutSeconds))) {
+                            Text("Timeout (seconds)")
+                        }
+                        .keyboardType(.numberPad)
+                        .multilineTextAlignment(.trailing)
+                    }
+                    if timeoutBad {
+                        Text("Enter a number from 1 to 600.").font(.caption).foregroundStyle(Palette.warn)
+                    }
+                    Text("How long to wait for the server in total, up to 600 seconds. If it answers 202 (pending), checking for the final answer counts too.")
+                        .font(.caption).foregroundStyle(.secondary)
+                    if p.wrappedValue.request.timeoutSeconds > ScanAndSendIntent.maxSeconds {
+                        Text("Scan and Send in Shortcuts waits at most 25 seconds.")
+                            .font(.caption).foregroundStyle(.secondary)
+                    }
+                }
             }
             Section("Headers") {
                 ForEach(p.request.headers.indices, id: \.self) { i in
@@ -78,7 +102,6 @@ struct ProfileEditorView: View {
                 Picker("Type", selection: p.request.body.type) {
                     ForEach(BodyType.allCases, id: \.self) { Text(Self.bodyLabel($0)).tag($0) }
                 }
-                .pickerStyle(.segmented)
                 switch p.wrappedValue.request.body.type {
                 case .json, .raw:
                     TextEditor(text: p.request.body.template)
@@ -138,6 +161,11 @@ struct ProfileEditorView: View {
                         Text("Shown big after a scan. Can use {message}, {status}, {uid} and {profile}.")
                             .font(.caption).foregroundStyle(.secondary)
                     }
+                    VStack(alignment: .leading, spacing: 2) {
+                        TextField("Text while pending (optional)", text: optional(p.after.pendingText))
+                        Text("Shown when the server answers 202 and gives no final answer in time.")
+                            .font(.caption).foregroundStyle(.secondary)
+                    }
                     Toggle("Say the result out loud", isOn: p.after.speak)
                 }
                 Toggle("Keep request and response bodies in history", isOn: p.after.keepBodies)
@@ -190,12 +218,16 @@ struct ProfileEditorView: View {
                 Button("Delete profile", role: .destructive) { confirmDelete = true }
             }
         }
+        // The number pad has no return key.
+        .scrollDismissesKeyboard(.interactively)
         .navigationTitle(p.wrappedValue.name.isEmpty ? String(localized: "Untitled") : p.wrappedValue.name)
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
-            Button("Save") {
-                profiles.save(p.wrappedValue)
-                dismiss()
+            ToolbarItem(placement: .confirmationAction) {
+                Button("Save") {
+                    profiles.save(p.wrappedValue)
+                    dismiss()
+                }
             }
         }
         .confirmationDialog("Delete \(p.wrappedValue.name)?", isPresented: $confirmDelete, titleVisibility: .visible) {
@@ -204,6 +236,20 @@ struct ProfileEditorView: View {
                 dismiss()
             }
         }
+    }
+
+    private var timeoutBad: Bool {
+        !timeoutText.isEmpty && !RequestSpec.timeoutRange.contains(Int(timeoutText) ?? 0)
+    }
+
+    private func timeout(_ p: Binding<Profile>) -> Binding<String> {
+        Binding(
+            get: { timeoutText },
+            set: {
+                timeoutText = String($0.filter { $0.isASCII && $0.isNumber }.prefix(4))
+                p.wrappedValue.request.timeoutSeconds = RequestSpec.clampTimeout(Int(timeoutText) ?? RequestSpec.defaultTimeoutSeconds)
+            }
+        )
     }
 
     /// An optional text field: empty means nil.

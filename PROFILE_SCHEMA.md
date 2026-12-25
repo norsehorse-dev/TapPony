@@ -44,6 +44,7 @@ Profiles are JSON documents, one per file, stored in the app container. The on-d
     "queueOffline": false,
     "successText": null,
     "failureText": null,
+    "pendingText": null,
     "speak": false
   }
 }
@@ -58,7 +59,7 @@ Field rules:
 - `request.url`: a template (section 3), URL context. The scheme and authority must be literal text: no `{` before the first `/` after `://`.
 - `request.headers[]`: `name` is literal (RFC 7230 token characters only), `value` is a template in header context. `secret: true` marks the value for masking in every display surface; the value normally contains a `{secret:NAME}` reference.
 - `request.body.type`: `json`, `form`, `raw`, or `none`. `template` is used by `json` and `raw`. `fields[]` (`name`, `value`, both templates in form context) is used by `form`. `contentType` overrides the default (`application/json`, `application/x-www-form-urlencoded`, `text/plain; charset=utf-8`). `GET` and `DELETE` send no body regardless of type.
-- `request.timeoutSeconds`: 1 to 120, default 15.
+- `request.timeoutSeconds`: 1 to 600, default 15. Values outside the range are clamped on read. It is the total time for one send, redirects and the wait for a pending answer (section 17) included.
 - `request.followRedirects`: default false. When true, same scheme and same host only.
 - `request.allowLocalHttp`: default false. Required for plain `http://` to a local destination (section 5).
 - `auth.type`: `none`, `bearer` (`secret`), `basic` (`username`, `passwordSecret`), `apiKey` (`header`, `secret`). Auth helpers only write a header; they exist so nobody hand-builds base64.
@@ -66,6 +67,7 @@ Field rules:
 - `tag.technologies`: any of `iso14443`, `iso15693`, `felica`, `iso7816`.
 - `after.messageField`: `null`, `json:<dotted.path>` (a field of a JSON response), or `header:<Name>`.
 - `after.successText`, `after.failureText`: optional text shown instead of the plain "HTTP 200" line, and spoken when `speak` is on (section 15).
+- `after.pendingText`: optional text used the same way when the server has accepted the scan but given no final answer (section 17).
 - `after.speak`: default false. Reads the result aloud after each scan, for hands-free rounds.
 - `after.queueOffline`: default false. When true, a scan whose request got no HTTP response (offline, DNS failure, timeout) is saved on the device and sent later, in scan order, when a connection is back (section 13).
 - Unknown fields are ignored on read, so an older build opens a profile written by a newer one with the same schema number.
@@ -212,7 +214,7 @@ time,profile,uid,chip,tag_type,outcome,status,latency_ms,error
 ```
 
 - `time` is the scan time in the `{timestamp}` format. `status` and `latency_ms` are empty when there was no HTTP response.
-- `outcome` is `not_sent` when the request was never built (host policy, template, or secret error), `network_error` when it was built but no HTTP response came back, `ok` for 2xx, and `http_error` for any other status.
+- `outcome` is `not_sent` when the request was never built (host policy, template, or secret error), `network_error` when it was built but no HTTP response came back, `pending` for 202 (section 17), `ok` for any other 2xx, and `http_error` for any other status.
 - A field starting with `=`, `+`, `-`, `@`, tab, or CR gets a leading `'` so spreadsheet apps don't run it as a formula. Profile names and error text can come from anywhere.
 - A field is quoted when it contains a comma, a double quote, CR, or LF, or starts or ends with a space. Quotes inside are doubled.
 - Request and response bodies are never exported, even when a profile keeps them.
@@ -261,9 +263,9 @@ Rules route each scan to one or more profiles by what the tag is, so one phone c
 
 ## 15. Result text and speech
 
-`after.successText` is used after a 2xx response, and `after.failureText` after anything else, including no response and not sent. Each is a template (sections 3 to 5) rendered in raw context with just four variables: `{status}` (empty without a response), `{message}` (section 11, empty when none), `{uid}`, and `{profile}`. A template that fails to parse or names another variable is shown exactly as typed. The result is cut to 200 code points.
+`after.pendingText` is used when the result is still pending (status 202, section 17), `after.successText` after any other 2xx response, and `after.failureText` after anything else, including no response and not sent. Each is a template (sections 3 to 5) rendered in raw context with just four variables: `{status}` (empty without a response), `{message}` (section 11, empty when none), `{uid}`, and `{profile}`. A template that fails to parse or names another variable is shown exactly as typed. The result is cut to 200 code points.
 
-With `after.speak` on, the app speaks the result text if there is one, otherwise the server message, otherwise a short localized "Sent" or "Failed". Speech is at most 200 code points and is never HTML or a link.
+With `after.speak` on, the app speaks the result text if there is one, otherwise the server message, otherwise a short localized "Sent", "Pending" or "Failed". Speech is at most 200 code points and is never HTML or a link.
 
 ## 16. Tags registry and launch links
 
@@ -292,3 +294,15 @@ Launch links:
 - A known token sends to the tag's route (section 14) with the variables of a launch without a tag read (section 10) and `{tag_label}` from the registry.
 - "Mirror UID" writes a single Text record (language `en`, UTF-8) holding the tag's `{uid}`, so NDEF-only readers can see it.
 - iOS serves `/.well-known/apple-app-site-association` for `/t/*`, and Android verifies `https://tappony.app/t/` App Links with `/.well-known/assetlinks.json`, both on tappony.app.
+
+## 17. Pending responses
+
+HTTP 202 means the server has the scan but not the final answer. The status alone decides this. The body is not inspected, so `{"status":"pending"}` and an empty body behave the same.
+
+- **Where to ask.** The 202's `Location` header, resolved against the request URL (on later 202s, against the status URL that answered). It must have the same scheme, host and port as the request and pass the host policy (section 7). Anything else is ignored. A new valid `Location` on a later 202 replaces the current one. With no usable `Location` there is nowhere to ask, and the result is pending at once. A URL in the body is never used.
+- **How to ask.** `GET` with no body and the request's own headers, minus `Content-Type`, `Content-Length`, `Content-Encoding` and the three signing headers. Status checks are not signed. The scan itself is never sent again.
+- **When to ask.** After `Retry-After` when it is a whole number of seconds (at least 1), otherwise after 2 seconds. A date in `Retry-After` counts as missing.
+- **When it ends.** Any status other than 202 is the final answer, and its status, headers and body replace the 202's. A status check that gets no response is tried again. The wait ends as pending when the next check would fall outside `request.timeoutSeconds`, counted from the start of the send, or when the user stops it.
+- **Redirects.** Status checks follow redirects only when `request.followRedirects` is on, by the same rules as the request.
+- **Offline queue.** A 202 is a response, so the item is done and is never sent again. A resent item doesn't wait: it is logged as `pending` straight away, so one slow answer can't hold up the scans behind it.
+- `latency_ms` is the whole time, waiting included.

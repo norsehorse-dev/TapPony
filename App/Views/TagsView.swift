@@ -41,7 +41,8 @@ struct TagsView: View {
                         Text("Text").tag(Kind.text)
                         Text("Mirror UID").tag(Kind.mirror)
                     }
-                    .pickerStyle(.segmented)
+                    // A menu: the translated names don't fit in four segments beside iPhone Duo's side bar.
+                    .pickerStyle(.menu)
                     Text(help(kind)).font(.footnote).foregroundStyle(.secondary)
                     switch kind {
                     case .url:

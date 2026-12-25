@@ -17,6 +17,12 @@ struct SendResult: Equatable {
     /// The request failed in transport (offline, DNS, timeout, reset), so no HTTP response came back.
     var transportFailure: Bool = false
     var ok: Bool { (status ?? 0) >= 200 && (status ?? 0) < 300 }
+    /// The server has the scan but no final answer (PROFILE_SCHEMA.md section 17). Also counts as ok.
+    var pending: Bool { status == Pending.status }
+
+    func header(_ name: String) -> String? {
+        responseHeaders.first { $0.name.lowercased() == name.lowercased() }?.value
+    }
 }
 
 /// Sends a PreparedRequest with an ephemeral URLSession. Redirects are refused
@@ -39,6 +45,8 @@ final class Sender: NSObject, URLSessionTaskDelegate {
         config.httpCookieStorage = nil
         config.urlCache = nil
         config.timeoutIntervalForRequest = TimeInterval(req.timeoutSeconds)
+        // The request timeout restarts whenever data arrives. This one is the total, redirects included.
+        config.timeoutIntervalForResource = TimeInterval(req.timeoutSeconds)
         let delegate = RedirectPolicy(follow: req.followRedirects, allowLocalHttp: allowLocalHttp)
         let session = URLSession(configuration: config, delegate: delegate, delegateQueue: nil)
         defer { session.finishTasksAndInvalidate() }

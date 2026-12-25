@@ -5,16 +5,25 @@ struct ProfilesView: View {
     @EnvironmentObject private var profiles: ProfileStore
     @EnvironmentObject private var rules: RulesStore
     @State private var picking = false
-    @State private var path: [String] = []
+    @State private var path: [String] = ProfilesView.initialPath
+
+    /// Shares the String path with profile ids, which are UUIDs, so the two can't clash.
+    static let rulesRoute = "rules"
+
+    private static var initialPath: [String] {
+        #if DEBUG
+        return DemoSeed.initialPath
+        #else
+        return []
+        #endif
+    }
 
     var body: some View {
         NavigationStack(path: $path) {
             List {
                 if Entitlements.rules {
                     Section {
-                        NavigationLink {
-                            RulesView()
-                        } label: {
+                        NavigationLink(value: Self.rulesRoute) {
                             VStack(alignment: .leading, spacing: 4) {
                                 Text("Rules").font(.headline)
                                 Text(rulesStatus).font(.footnote).foregroundStyle(.secondary)
@@ -41,12 +50,15 @@ struct ProfilesView: View {
             }
             .navigationTitle("Profiles")
             .navigationDestination(for: String.self) { id in
-                ProfileEditorView(profileId: id)
+                if id == Self.rulesRoute {
+                    RulesView()
+                } else {
+                    ProfileEditorView(profileId: id)
+                }
             }
             .toolbar {
-                Button { picking = true } label: { Image(systemName: "plus") }
+                Button { picking = true } label: { Label("New profile", systemImage: "plus") }
                     .disabled(!Entitlements.canAddProfile(count: profiles.profiles.count))
-                    .accessibilityLabel("New profile")
             }
             .sheet(isPresented: $picking) {
                 PresetPicker { profile in
@@ -94,7 +106,9 @@ struct PresetPicker: View {
                 }
             }
             .navigationTitle("New profile")
-            .toolbar { Button("Cancel") { dismiss() } }
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }
+            }
         }
     }
 }

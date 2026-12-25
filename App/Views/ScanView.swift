@@ -8,6 +8,7 @@ struct ScanView: View {
     @EnvironmentObject private var rules: RulesStore
     @EnvironmentObject private var queue: OfflineQueue
     @EnvironmentObject private var scanner: ScanController
+    @EnvironmentObject private var engine: ScanEngine
 
     var body: some View {
         NavigationStack {
@@ -51,6 +52,16 @@ struct ScanView: View {
                     }
                     .buttonStyle(.plain)
                     .disabled(!scanner.batchOn && (scanner.reading || !scanner.canScan))
+
+                    if engine.waiting {
+                        HStack {
+                            Text("Waiting for the server's answer…").foregroundStyle(.secondary)
+                            Spacer()
+                            Button("Stop waiting") { engine.stopWaiting() }
+                        }
+                        .padding()
+                        .background(Palette.surface, in: RoundedRectangle(cornerRadius: 12))
+                    }
 
                     if case .failed(let e) = scanner.state, let text = message(for: e) {
                         Notice(text: text)
@@ -154,12 +165,13 @@ struct BatchRow: View {
     private var label: String {
         if outcome.queued { return String(localized: "Queued") }
         if outcome.buildError != nil { return String(localized: "Not sent") }
+        if outcome.pending { return String(localized: "Pending") }
         if let s = outcome.result?.status { return "HTTP \(s)" }
         return String(localized: "Network error")
     }
 
     private var color: Color {
-        if outcome.queued { return Palette.warn }
+        if outcome.queued || outcome.pending { return Palette.warn }
         return outcome.result?.ok == true ? Palette.ok : Palette.fail
     }
 }
@@ -180,7 +192,7 @@ struct ResultCard: View {
 
     var body: some View {
         let r = outcome.result
-        let color: Color = outcome.queued ? Palette.warn
+        let color: Color = outcome.queued || outcome.pending ? Palette.warn
             : outcome.buildError != nil ? Palette.fail
             : (r == nil ? .secondary : (r!.ok ? Palette.ok : Palette.fail))
         VStack(alignment: .leading, spacing: 6) {
@@ -191,6 +203,9 @@ struct ResultCard: View {
             }
             if let t = outcome.resultText {
                 Text(t).font(.title2.weight(.semibold)).foregroundStyle(color)
+            }
+            if outcome.pending {
+                Text("The server has the scan but hasn't given a final answer yet.").foregroundStyle(.secondary)
             }
             if let m = outcome.message, m != outcome.resultText {
                 Text(m).font(.title3)
@@ -217,6 +232,7 @@ struct ResultCard: View {
     private var headline: String {
         if outcome.queued { return String(localized: "Saved, sends when back online") }
         if outcome.buildError != nil { return String(localized: "Not sent") }
+        if outcome.pending { return String(localized: "Accepted, pending") }
         if let s = outcome.result?.status { return "HTTP \(s)" }
         return String(localized: "Network error")
     }
@@ -241,6 +257,8 @@ enum ErrorText {
             return String(localized: "Header names can only use letters, digits and - _ . characters.")
         case "malformedUrl":
             return String(localized: "The URL couldn't be read. Check it for typos.")
+        case "stopped":
+            return String(localized: "You stopped waiting before the server answered. It may still have received the scan.")
         case "profileDeleted":
             return String(localized: "The profile was deleted before this scan could be sent.")
         default:

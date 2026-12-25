@@ -22,6 +22,7 @@ public struct HistoryRow: Equatable {
 /// History CSV export, PROFILE_SCHEMA.md section 12. Mirrors com.tappony.core.HistoryCsv.
 public enum HistoryCsv {
     public static let ok = "ok"
+    public static let pending = "pending"
     public static let httpError = "http_error"
     public static let networkError = "network_error"
     public static let notSent = "not_sent"
@@ -31,6 +32,7 @@ public enum HistoryCsv {
     public static func outcome(buildError: String?, status: Int?) -> String {
         if let e = buildError, !e.isEmpty { return notSent }
         guard let s = status else { return networkError }
+        if s == Pending.status { return pending }
         return (200...299).contains(s) ? ok : httpError
     }
 

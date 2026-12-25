@@ -73,6 +73,7 @@ final class Feedback: NSObject, AVSpeechSynthesizerDelegate {
         if let t = o.resultText { return t }
         if let m = o.message { return m }
         if o.queued { return String(localized: "Saved for later") }
+        if o.pending { return String(localized: "Pending") }
         return o.result?.ok == true ? String(localized: "Sent") : String(localized: "Failed")
     }
 

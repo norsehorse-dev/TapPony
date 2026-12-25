@@ -557,7 +557,46 @@ CSV_HEADER = ["time", "profile", "uid", "chip", "tag_type", "outcome", "status",
 def outcome_of(build_error, status):
     if build_error: return "not_sent"
     if status is None: return "network_error"
+    if status == 202: return "pending"
     return "ok" if 200 <= status <= 299 else "http_error"
+
+# ---- timeout and pending responses ----------------------------------------------
+
+def timeout_of(v):
+    if isinstance(v, bool) or not isinstance(v, (int, float)): return 15
+    return min(max(int(v), 1), 600)
+
+def _origin(url):
+    m = re.match(r"([A-Za-z][A-Za-z0-9+.-]*)://([^/?#]*)", url)
+    if not m: return None
+    scheme, auth = ascii_lower(m.group(1)), ascii_lower(m.group(2))
+    default = {"https": ":443", "http": ":80"}.get(scheme)
+    if default and auth.endswith(default): auth = auth[:-len(default)]
+    return (scheme, auth)
+
+def status_url(base, location, allow_local_http):
+    """Where to ask for the final answer after a 202, or None."""
+    loc = (location or "").strip(" \t").split("#", 1)[0]
+    if not loc or any(ord(c) <= 0x20 or c in "\\\x7f" for c in loc): return None
+    m = re.match(r"([A-Za-z][A-Za-z0-9+.-]*)://([^/?#]*)([^?#]*)", base)
+    if not m: return None
+    scheme, auth, path = m.groups()
+    if re.match(r"[A-Za-z][A-Za-z0-9+.-]*:", loc): url = loc
+    elif loc.startswith("//"): url = scheme + ":" + loc
+    elif loc.startswith("/"): url = scheme + "://" + auth + loc
+    elif loc.startswith("?"): url = scheme + "://" + auth + (path or "/") + loc
+    else: url = scheme + "://" + auth + (path[:path.rfind("/") + 1] or "/") + loc
+    if _origin(url) is None or _origin(url) != _origin(base): return None
+    return url if check_url(url, allow_local_http)[0] == "allowed" else None
+
+def retry_delay(retry_after):
+    v = (retry_after or "").strip(" \t")
+    return max(int(v), 1) if re.fullmatch(r"[0-9]{1,9}", v) else 2
+
+NOT_ON_STATUS = {"content-type", "content-length", "content-encoding", "x-tappony-timestamp", "x-tappony-nonce", "x-tappony-signature"}
+
+def status_headers(headers):
+    return [h for h in headers if ascii_lower(h[0]) not in NOT_ON_STATUS]
 
 def csv_field(s):
     if s and s[0] in "=+-@\t\r":

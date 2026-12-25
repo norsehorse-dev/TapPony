@@ -182,7 +182,7 @@ final class ConformanceTests: XCTestCase {
     func testProfileEncodingIsStable() {
         let p = Presets.byKey("generic_get")!.create("ID")
         XCTAssertEqual(ProfileCodec.encode(p),
-            "{\"schema\":1,\"id\":\"ID\",\"name\":\"GET with query\",\"request\":{\"method\":\"GET\",\"url\":\"https://example.com/REPLACE_ME?uid={uid}&t={timestamp}\",\"headers\":[],\"body\":{\"type\":\"none\",\"template\":\"\",\"contentType\":null,\"fields\":[]},\"timeoutSeconds\":15,\"followRedirects\":false,\"allowLocalHttp\":false},\"auth\":{\"type\":\"none\"},\"signing\":{\"enabled\":false,\"secret\":null},\"tag\":{\"technologies\":[\"iso14443\",\"iso15693\",\"felica\"],\"extendedReads\":true,\"requireNdef\":false},\"after\":{\"messageField\":null,\"keepBodies\":false,\"sound\":true,\"haptic\":true,\"queueOffline\":false,\"successText\":null,\"failureText\":null,\"speak\":false}}")
+            "{\"schema\":1,\"id\":\"ID\",\"name\":\"GET with query\",\"request\":{\"method\":\"GET\",\"url\":\"https://example.com/REPLACE_ME?uid={uid}&t={timestamp}\",\"headers\":[],\"body\":{\"type\":\"none\",\"template\":\"\",\"contentType\":null,\"fields\":[]},\"timeoutSeconds\":15,\"followRedirects\":false,\"allowLocalHttp\":false},\"auth\":{\"type\":\"none\"},\"signing\":{\"enabled\":false,\"secret\":null},\"tag\":{\"technologies\":[\"iso14443\",\"iso15693\",\"felica\"],\"extendedReads\":true,\"requireNdef\":false},\"after\":{\"messageField\":null,\"keepBodies\":false,\"sound\":true,\"haptic\":true,\"queueOffline\":false,\"successText\":null,\"failureText\":null,\"pendingText\":null,\"speak\":false}}")
     }
 
     func testResponseMessages() throws {
@@ -205,6 +205,40 @@ final class ConformanceTests: XCTestCase {
         for o in f["outcomes"]?.array ?? [] {
             XCTAssertEqual(HistoryCsv.outcome(buildError: o["buildError"]?.string, status: o["status"]?.int), o["outcome"]!.string!)
         }
+    }
+
+    func testPendingAndTimeouts() throws {
+        let f = try fixture("pending_vectors.json")
+        for c in f["timeouts"]?.array ?? [] {
+            let doc = JSONValue.object([
+                JSONMember("schema", .int(1)), JSONMember("id", .string("A")), JSONMember("name", .string("n")),
+                JSONMember("request", .object([JSONMember("timeoutSeconds", c["value"] ?? .null)])),
+            ])
+            XCTAssertEqual(try ProfileCodec.fromJSON(doc).request.timeoutSeconds, c["expect"]!.int!)
+        }
+        let urls = f["statusUrls"]?.array ?? []
+        XCTAssertGreaterThan(urls.count, 20)
+        for c in urls {
+            let got = Pending.statusUrl(base: c["base"]!.string!, location: c["location"]?.string, allowLocalHttp: c["allowLocalHttp"]!.bool!)
+            XCTAssertEqual(got, c["expect"]?.string, c["id"]!.string!)
+        }
+        for c in f["retryAfter"]?.array ?? [] {
+            XCTAssertEqual(Pending.delaySeconds(c["value"]?.string), c["expect"]!.int!, c["value"]?.string ?? "nil")
+        }
+        func pairs(_ v: JSONValue?) -> [(String, String)] {
+            (v?.array ?? []).map { ($0.array![0].string!, $0.array![1].string!) }
+        }
+        let original = PreparedRequest(method: "POST", url: "https://e.com/a", headers: pairs(f["headers"]), body: "{}",
+                                       timeoutSeconds: 60, followRedirects: true)
+        let status = Pending.statusRequest(original, url: "https://e.com/b", timeoutSeconds: 12)
+        XCTAssertEqual(status.method, "GET")
+        XCTAssertEqual(status.url, "https://e.com/b")
+        XCTAssertEqual(status.headers.map { "\($0.0): \($0.1)" }, pairs(f["statusHeaders"]).map { "\($0.0): \($0.1)" })
+        XCTAssertNil(status.body)
+        XCTAssertEqual(status.timeoutSeconds, 12)
+        XCTAssertTrue(status.followRedirects)
+        let p = Profile(id: "A", name: "n", request: RequestSpec(timeoutSeconds: 600), after: AfterSpec(pendingText: "Waiting for {profile}"))
+        XCTAssertEqual(try ProfileCodec.decode(ProfileCodec.encode(p)), p)
     }
 
     func testRules() throws {
